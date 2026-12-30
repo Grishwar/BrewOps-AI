@@ -1,0 +1,34 @@
+{
+  "1": {
+    "branch_name": "BrewOps Chennai T Nagar",
+    "training_records": 66,
+    "testing_records": 17,
+    "models": {
+      "LinearRegression": {
+        "mae": 1212.99,
+        "rmse": 1354.19
+      },
+      "RandomForest": {
+        "mae": 1340.72,
+        "rmse": 1536.12
+      }
+    },
+    "best_model_by_mae": "LinearRegression"
+  },
+  "2": {
+    "branch_name": "BrewOps Chennai Velachery",
+    "training_records": 66,
+    "testing_records": 17,
+    "models": {
+      "LinearRegression": {
+        "mae": 720.7,
+        "rmse": 948.87
+      },
+      "RandomForest": {
+        "mae": 481.83,
+        "rmse": 687.97
+      }
+    },
+    "best_model_by_mae": "RandomForest"
+  }
+}

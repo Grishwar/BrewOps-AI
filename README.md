@@ -38,7 +38,7 @@ This is an independent portfolio project and is not affiliated with or an offici
 7. AI Demand Forecasting
 8. AI Operations Copilot
 
-Additional capabilities include anomaly detection, stock-transfer recommendations, alerts and real-time notifications.
+Additional capabilities include anomaly detection, inventory optimisation and real-time notifications.
 
 ## Technology Stack
 
@@ -48,26 +48,32 @@ Additional capabilities include anomaly detection, stock-transfer recommendation
 - Tailwind CSS
 - shadcn/ui
 - Recharts
+- Vite
+- Lucide React
 
 **Backend**
-- Java
-- Spring Boot
+- Java 21
+- Spring Boot 4.0.9
 - Spring Security
 - JWT Authentication
 - Spring Data JPA
+- Hibernate ORM
+- Flyway Database Migration
 
 **Database**
-- PostgreSQL
+- PostgreSQL 18
+- Flyway Versioned SQL Migrations
 
 **AI Service**
 - Python
 - FastAPI
+- NumPy
 - Pandas
 - Scikit-learn
-- LLM API
+- Machine Learning Models
 
 **Infrastructure and Tools**
-- Redis
+- Redis (planned)
 - WebSockets
 - Docker
 - Docker Compose
@@ -92,6 +98,16 @@ The Python FastAPI service handles machine-learning predictions and AI-powered i
 brewops-ai/
 │
 ├── backend/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   └── resources/
+│   │   │       └── db/
+│   │   │           └── migration/
+│   │   │               └── V1__baseline_schema.sql
+│   │   └── test/
+│   └── pom.xml
+│
 ├── frontend/
 ├── ai-service/
 │
@@ -105,19 +121,112 @@ brewops-ai/
 └── README.md
 ```
 
+## Database Migration Management
+
+BrewOps AI uses Flyway to manage PostgreSQL schema changes.
+
+Hibernate is configured with:
+
+```properties
+spring.jpa.hibernate.ddl-auto=validate
+```
+
+This ensures Hibernate validates the database schema instead of automatically modifying it.
+
+Flyway configuration:
+
+```properties
+spring.flyway.enabled=true
+spring.flyway.locations=classpath:db/migration
+spring.flyway.baseline-on-migrate=false
+spring.flyway.baseline-version=1
+```
+
+### Migration Naming Convention
+
+Future migrations must follow Flyway's versioned migration naming convention:
+
+```text
+V2__description.sql
+V3__description.sql
+V4__description.sql
+```
+
+Migration files are stored under:
+
+```text
+backend/src/main/resources/db/migration/
+```
+
+### Fresh Database Setup
+
+1. Create an empty PostgreSQL database.
+2. Configure database connection environment variables.
+3. Start the Spring Boot backend.
+
+Flyway automatically discovers and executes pending migrations.
+
+### Existing Database Setup
+
+For an existing database whose schema matches the baseline migration:
+
+1. Take a database backup.
+2. Verify the existing schema against the baseline.
+3. Run Flyway baseline at version 1.
+4. Start the backend.
+5. Verify Flyway validation and Hibernate schema validation.
+
+The existing BrewOps development database has been baselined at version 1.
+
+### Creating Future Migrations
+
+When the database schema changes:
+
+1. Create a new versioned SQL migration.
+2. Include the required schema changes.
+3. Test the migration against a separate database.
+4. Validate the migration.
+5. Commit the migration file with the corresponding application changes.
+
+Do not edit an already-applied migration. Create a new version instead.
+
+Never use Flyway clean against databases containing important application data.
+
 ## Development Roadmap
 
 - [x] Phase 1 – Planning and System Design
-- [ ] Phase 2 – Backend Development
-- [ ] Phase 3 – Frontend Development
-- [ ] Phase 4 – Core Business Modules
-- [ ] Phase 5 – AI Integration
+- [x] Phase 2 – Core Backend Foundation
+- [x] Phase 3 – Frontend Foundation
+- [x] Phase 4 – Core Business Modules
+- [x] Phase 5 – Initial AI Integration
 - [ ] Phase 6 – Advanced Engineering and Testing
 - [ ] Phase 7 – Deployment and Documentation
 
 ## Current Development Status
 
-The project is currently in the planning and system-design stage. Requirements, user roles, system architecture, database design and repository structure are being established before implementation.
+The project has progressed beyond initial planning and system design.
+
+Implemented and verified foundations include:
+
+- Multi-role backend architecture.
+- Spring Security and JWT authentication foundation.
+- PostgreSQL database integration.
+- Product, recipe, order and inventory modules.
+- AI sales forecasting.
+- Product demand forecasting.
+- Sales anomaly detection.
+- AI inventory optimisation.
+- React and TypeScript frontend foundation.
+- Enterprise dashboards and analytics visualisations.
+- Python FastAPI AI microservice.
+- Flyway database migration integration.
+- Hibernate schema validation.
+
+The initial Flyway V1 migration was tested successfully against a separate empty PostgreSQL database.
+
+The existing development database was baselined at version 1, and Spring Boot successfully started with Flyway validation and Hibernate schema validation enabled.
+
+Further integration testing, security hardening, deployment configuration and production readiness work remain.
 
 ## Future Enhancements
 
@@ -126,7 +235,9 @@ The project is currently in the planning and system-design stage. Requirements, 
 - Intelligent inventory optimisation
 - Cross-branch stock recommendations
 - AI-driven operational insights
+- Redis caching and coordination
 - Cloud deployment and CI/CD
+- Comprehensive automated integration testing
 
 ## Disclaimer
 
